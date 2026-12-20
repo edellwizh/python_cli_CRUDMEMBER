@@ -43,8 +43,10 @@ def view_members():
         f"{'Phone':<12} {'Birth Year':<12} {'Membership':<12} "
         f"{'Duration':<12} {'Total Fee':<15}"
     )
+    sorted_member = sorted(members, key=lambda members: members['total_fee'], reverse=True)
 
-    for number, member in enumerate(members, start=1):
+    # cara ke 1 untuk menampilkan seluruh isi dari members
+    for number, member in enumerate(sorted_member, start=1):
         print(
         f"{number:<4} {member['id']:<10} {member['name']:<18}"
         f"{member['phone']:<12} {member['birth_year']:<12} {member['membership']:<10} "
@@ -52,6 +54,7 @@ def view_members():
         )
     return True
 
+    # cara ke 2 untuk menampilkan seluruh isi dari members
     # menampilkan seluruh member
     # for i in range(len(members)):
     #     print(f"\n{i+1}=====================")
@@ -138,7 +141,7 @@ def insert_member():
         "duration": duration,
         "total_fee": int(total_fee)
     }
-    print(f"\n=== New ===")
+    print(f"\n=== New Member ===")
     print(f"Member ID      : {new_member['id']}")
     print(f"Member Name : {new_member['name']}")
     print(f"Phone     : {new_member['phone']}")
@@ -162,14 +165,25 @@ def generate_id():
     # zifill => string function. contohnya: zfill(3) => 001, 002
     while True:
         new_id = "ID" + str(random.randint(0, 9999)).zfill(4) 
+        same_id = False
 
-        duplicate = False
-        for m in members:
-            if m['id'] == new_id:
-                duplicate = True
+        # cara ke 1 untuk mengecek id unique
+        for member in members:
+            if member['ID'] == new_id:
+                same_id = True
                 break
-        if not(duplicate):
+
+        if same_id == False:    
             return new_id
+        
+        # cara ke 2 untuk mengecek id unique
+        # duplicate = False
+        # for m in members:
+        #     if m['id'] == new_id:
+        #         duplicate = True
+        #         break
+        # if not(duplicate):
+        #     return new_id
     
 def update_member():
     if view_members():
