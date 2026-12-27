@@ -22,7 +22,7 @@ def read_members():
                 member = {
                     "id": parts[0],
                     "name": parts[1],
-                    "phone":  parts[2],
+                    "phone":  parts[2], 
                     "birth_year": int(parts [3]),
                     "membership": parts[4],
                     "duration": int(parts[5]),
@@ -184,130 +184,256 @@ def generate_id():
         #         break
         # if not(duplicate):
         #     return new_id
-    
+
+# cara 1 update member berdasarkan baris pada view member  
+# def update_member():
+#     if view_members():
+#         print("\n=== UPDATE MEMBER ===")
+
+#         while True:
+#             row_input = input("Choose row number: ")
+
+#             if row_input.isdigit() and 1 <= int(row_input) <= len(members):
+#                 index = int(row_input) - 1
+#                 selected_member = members[index]
+
+#                 # Simpan data awal sebelum diubah
+#                 original_member = selected_member.copy()
+
+#                 print("\n=== UPDATE MEMBER ===")
+#                 print("Press Enter to keep the current value.")
+
+#                 # 1. MEMBER NAME
+#                 while True:
+#                     name = input(f"Member Name [{selected_member['name']}]: ")
+
+#                     if name == "":
+#                         break
+#                     elif not(3 <= len(name) <= 25):
+#                         print("Member name must be 3-25 characters!")
+#                     elif not(name.replace(" ", "").isalpha):
+#                         print("Member name must be letters only!")
+#                     else:
+#                         selected_member["name"] = name.title()
+#                         break
+
+#                 # 2. PHONE NUMBER
+#                 while True:
+#                     phone_number = input(f"Phone Number [{selected_member['phone']}]: ")
+
+#                     if phone_number == "":
+#                         break
+#                     elif not(phone_number.isdigit()):
+#                         print("Phone number must be digits only!")
+#                     elif not(phone_number.startswith("08")):
+#                         print("Phone number must start with  08")
+#                     elif not(10 <= len(phone_number) <= 13):
+#                         print("Phone number must be 10-13 digits")
+#                     else:
+#                         selected_member["phone"] = phone_number
+#                         break
+
+#                 # 3. BIRTH YEAR
+#                 while True:
+#                     birth_year = input(f"Birth Year [{selected_member['birth_year']}]: ").strip()
+
+#                     if birth_year == "":
+#                         break
+#                     elif not(birth_year.isdigit()):
+#                         print("Birth year must be digits only!")
+#                     elif not(15 <= datetime.now().year - int(birth_year) <= 70):
+#                         print("Age must be 15 to 70!")
+#                     else:
+#                         selected_member['birth_year'] = int(birth_year)
+#                         break
+
+#                 # 4. MEMBERSHIP TYPE
+#                 while True:
+#                     membership_type = input(f"Membership Type [{selected_member['membership']}]: ")
+
+#                     if membership_type == "":
+#                         break
+#                     elif not(membership_type.lower().capitalize() in membership_TYPE):
+#                         print("Membership type not exist!")
+#                     else:
+#                         selected_member["membership"] = membership_type.lower().capitalize()
+#                         break
+
+#                 # 5. DURATION
+#                 while True:
+#                     duration = input(f"Duration [{selected_member['duration']}]: ")
+
+#                     if duration == "":
+#                         break
+#                     elif not(duration.isdigit()):
+#                         print("Duration must be digits only!")
+#                     elif not(1 <= int(duration) <= 12):
+#                         print("Duration must be between 1-12!")
+#                     else:
+#                         selected_member["duration"] = int(duration)
+#                         break
+
+#                 # Hitung ulang total fee
+#                 discount = 1
+#                 if selected_member["duration"] >= 6:
+#                     discount = 0.9
+#                 selected_member["total_fee"] = membership_TYPE[selected_member["membership"]] * selected_member["duration"] * discount
+
+#                 # Tampilkan hasil perubahan
+#                 print("\n=== UPDATE CONFIRMATION ===")
+#                 for key, value in selected_member.items():
+#                     print(f"{key}\t: {value}")
+
+#                 # Konfirmasi perubahan
+#                 while True:
+#                     confirmation = input("\nConfirm update [Y/N]: ")
+
+#                     if confirmation.lower() == "y":
+#                         save_member()
+#                         print("Member updated successfully!")
+#                         break
+
+#                     elif confirmation.lower() == "n":
+#                         members[index] = original_member
+#                         print("Update cancelled!")
+#                         break
+
+#                     else:
+#                         print("Please enter Y or N!")
+#                 # keluar dari confirm
+#                 break
+#             else:
+#                 print("Invalid row number!")
+
+# cara 2 update member berdasarkan id 
 def update_member():
     if view_members():
         print("\n=== UPDATE MEMBER ===")
 
         while True:
-            row_input = input("Choose row number: ")
+            id_input = input("Insert the ID Member: ")
+            member_found = False
 
-            if row_input.isdigit() and 1 <= int(row_input) <= len(members):
-                index = int(row_input) - 1
-                selected_member = members[index]
+            for member in members:
+                if member['id'] == id_input:
+                    member_found = True
 
-                # Simpan data awal sebelum diubah
-                original_member = selected_member.copy()
+                    selected_member = member
+                    original_member = selected_member.copy()
 
-                print("\n=== UPDATE MEMBER ===")
-                print("Press Enter to keep the current value.")
+                    print("\n=== UPDATE MEMBER ===")
+                    print("Press Enter to keep the current value.")
 
-                # 1. MEMBER NAME
-                while True:
-                    name = input(f"Member Name [{selected_member['name']}]: ")
+                    # 1. MEMBER NAME
+                    while True:
+                        name = input(f"Member Name [{selected_member['name']}]: ")
 
-                    if name == "":
-                        break
-                    elif not(3 <= len(name) <= 25):
-                        print("Member name must be 3-25 characters!")
-                    elif not(name.replace(" ", "").isalpha):
-                        print("Member name must be letters only!")
-                    else:
-                        selected_member["name"] = name.title()
-                        break
+                        if name == "":
+                            break
+                        elif not(3 <= len(name) <= 25):
+                            print("Member name must be 3-25 characters!")
+                        elif not(name.replace(" ", "").isalpha):
+                            print("Member name must be letters only!")
+                        else:
+                            selected_member["name"] = name.title()
+                            break
 
-                # 2. PHONE NUMBER
-                while True:
-                    phone_number = input(f"Phone Number [{selected_member['phone']}]: ")
+                    # 2. PHONE NUMBER
+                    while True:
+                        phone_number = input(f"Phone Number [{selected_member['phone']}]: ")
 
-                    if phone_number == "":
-                        break
-                    elif not(phone_number.isdigit()):
-                        print("Phone number must be digits only!")
-                    elif not(phone_number.startswith("08")):
-                        print("Phone number must start with  08")
-                    elif not(10 <= len(phone_number) <= 13):
-                        print("Phone number must be 10-13 digits")
-                    else:
-                        selected_member["phone"] = phone_number
-                        break
+                        if phone_number == "":
+                            break
+                        elif not(phone_number.isdigit()):
+                            print("Phone number must be digits only!")
+                        elif not(phone_number.startswith("08")):
+                            print("Phone number must start with  08")
+                        elif not(10 <= len(phone_number) <= 13):
+                            print("Phone number must be 10-13 digits")
+                        else:
+                            selected_member["phone"] = phone_number
+                            break
 
-                # 3. BIRTH YEAR
-                while True:
-                    birth_year = input(f"Birth Year [{selected_member['birth_year']}]: ").strip()
+                    # 3. BIRTH YEAR
+                    while True:
+                        birth_year = input(f"Birth Year [{selected_member['birth_year']}]: ").strip()
 
-                    if birth_year == "":
-                        break
-                    elif not(birth_year.isdigit()):
-                        print("Birth year must be digits only!")
-                    elif not(15 <= datetime.now().year - int(birth_year) <= 70):
-                        print("Age must be 15 to 70!")
-                    else:
-                        selected_member['birth_year'] = int(birth_year)
-                        break
+                        if birth_year == "":
+                            break
+                        elif not(birth_year.isdigit()):
+                            print("Birth year must be digits only!")
+                        elif not(15 <= datetime.now().year - int(birth_year) <= 70):
+                            print("Age must be 15 to 70!")
+                        else:
+                            selected_member['birth_year'] = int(birth_year)
+                            break
 
-                # 4. MEMBERSHIP TYPE
-                while True:
-                    membership_type = input(f"Membership Type [{selected_member['membership']}]: ")
+                    # 4. MEMBERSHIP TYPE
+                    while True:
+                        membership_type = input(f"Membership Type [{selected_member['membership']}]: ")
 
-                    if membership_type == "":
-                        break
-                    elif not(membership_type.lower().capitalize() in membership_TYPE):
-                        print("Membership type not exist!")
-                    else:
-                        selected_member["membership"] = membership_type.lower().capitalize()
-                        break
+                        if membership_type == "":
+                            break
+                        elif not(membership_type.lower().capitalize() in membership_TYPE):
+                            print("Membership type not exist!")
+                        else:
+                            selected_member["membership"] = membership_type.lower().capitalize()
+                            break
 
-                # 5. DURATION
-                while True:
-                    duration = input(f"Duration [{selected_member['duration']}]: ")
+                    # 5. DURATION
+                    while True:
+                        duration = input(f"Duration [{selected_member['duration']}]: ")
 
-                    if duration == "":
-                        break
-                    elif not(duration.isdigit()):
-                        print("Duration must be digits only!")
-                    elif not(1 <= int(duration) <= 12):
-                        print("Duration must be between 1-12!")
-                    else:
-                        selected_member["duration"] = int(duration)
-                        break
+                        if duration == "":
+                            break
+                        elif not(duration.isdigit()):
+                            print("Duration must be digits only!")
+                        elif not(1 <= int(duration) <= 12):
+                            print("Duration must be between 1-12!")
+                        else:
+                            selected_member["duration"] = int(duration)
+                            break
 
-                # Hitung ulang total fee
-                discount = 1
-                if selected_member["duration"] >= 6:
-                    discount = 0.9
-                selected_member["total_fee"] = membership_TYPE[selected_member["membership"]] * selected_member["duration"] * discount
+                    # Hitung ulang total fee
+                    discount = 1
+                    if selected_member["duration"] >= 6:
+                        discount = 0.9
+                    selected_member["total_fee"] = membership_TYPE[selected_member["membership"]] * selected_member["duration"] * discount
 
-                # Tampilkan hasil perubahan
-                print("\n=== UPDATE CONFIRMATION ===")
-                for key, value in selected_member.items():
-                    print(f"{key}\t: {value}")
+                    # Tampilkan hasil perubahan
+                    print("\n=== UPDATE CONFIRMATION ===")
+                    for key, value in selected_member.items():
+                        print(f"{key}\t: {value}")
 
-                # Konfirmasi perubahan
-                while True:
-                    confirmation = input("\nConfirm update [Y/N]: ")
+                    # Konfirmasi perubahan
+                    while True:
+                        confirmation = input("\nConfirm update [Y/N]: ")
 
-                    if confirmation.lower() == "y":
-                        save_member()
-                        print("Member updated successfully!")
-                        break
+                        match confirmation.lower():
+                            case "y":
+                                save_member()
+                                print("Member updated successfully!")
+                                break
 
-                    elif confirmation.lower() == "n":
-                        members[index] = original_member
-                        print("Update cancelled!")
-                        break
+                            case "n":
+                                member = original_member
+                                print("Update cancelled!")
+                                break
 
-                    else:
-                        print("Please enter Y or N!")
-                # keluar dari confirm
+                            case _:
+                                print("Please enter Y or N!")
+                    # keluar dari confirm
+                    break
+
+            if member_found == True:
                 break
-            else:
-                print("Invalid row number!")
+            elif member_found == False:
+                print("Invalid ID")
 
 def delete_member():
     if view_members():
         print("\n=== DELETE MEMBER ===")
-
+            
         while True:
             id_input = input("Insert the ID Member: ")
             member_found = False
@@ -318,20 +444,22 @@ def delete_member():
                     while True:
                         confirmation = input("\nConfirm delete [Y | N]: ")
 
-                        if confirmation == "Y" or confirmation == "y":
-                            members.remove(member)
-                            save_member()
-                            print("Order deleted successfully!")
-                            break
-                        elif confirmation == "N" or confirmation == "n":
-                            print("Delete cancelled.")
-                            break
-                        else:
-                            print("Please enter Y or N!")
-                    break
-
+                        match confirmation.lower():
+                            case "y":
+                                members.remove(member)
+                                save_member()
+                                print("Order deleted successfully!")
+                                break
+                            case "n":
+                                print("Delete cancelled.")
+                                break
+                            case _:
+                                print("Please enter Y or N!")
+                    
             if member_found == True:
                 break
+            elif member_found == False:
+                print("Invalid ID")
 
 read_members()
 
@@ -344,20 +472,21 @@ while(True):
     print("5. Quit")
     choice  = input("Choice >> ")
 
-    if choice == "1":
-        view_members()
-        input("Press Enter to Continue...")
-    if choice == "2":
-        insert_member()
-        input("Press Enter to Continue...")
-    if choice == "3":
-        update_member()
-        input("Press Enter to Continue...")
-    if choice == "4":
-            delete_member()
+    match choice:
+        case "1":
+            view_members()
             input("Press Enter to Continue...")
-    if choice == '5':
-        print("Terima Kasih")
-        break
-    else:
-        print("Invalid")
+        case "2":
+            insert_member()
+            input("Press Enter to Continue...")
+        case "3":
+            update_member()
+            input("Press Enter to Continue...")
+        case "4":
+                delete_member()
+                input("Press Enter to Continue...")
+        case '5':
+            print("Terima Kasih")
+            break
+        case _:
+            print("Invalid")
